@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top-Notch Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Set Inter font for a modern look -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Main Navigation -->
+        <header class="mb-8 p-3 bg-gray-800 rounded-xl shadow-lg flex justify-center space-x-4">
+            <button id="nav-contact"
+                    onclick="showPage('contact')"
+                    data-testid="nav-contact-btn"
+                    class="page-nav-btn px-4 py-2 font-semibold text-lg rounded-lg transition-all duration-300 hover:bg-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
+                Contact Me
+            </button>
+            <button id="nav-about"
+                    onclick="showPage('about')"
+                    data-testid="nav-about-btn"
+                    class="page-nav-btn px-4 py-2 font-semibold text-lg rounded-lg transition-all duration-300 hover:bg-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
+                About Me
+            </button>
+        </header>
+
+        <!-- Dynamic Content Area -->
+        <main>
+            <!-- ---------------------------------------------------- -->
+            <!-- PAGE 1: CONTACT FORM -->
+            <!-- ---------------------------------------------------- -->
+            <section id="contact-page" class="page-content space-y-8" data-testid="contact-page-section">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-500 mb-6">
+                    Let's Connect
+                </h1>
+                <p class="text-gray-400 text-lg">I'd love to hear from you. Fill out the form below and I'll get back to you as soon as possible!</p>
+
+                <!-- Success Message Display -->
+                <div id="success-message" role="alert" aria-live="polite"
+                     class="hidden p-4 rounded-xl bg-green-500 bg-opacity-10 text-green-400 border border-green-500/50 shadow-2xl transition-all duration-500">
+                    <p class="font-semibold flex items-center">
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Message Sent Successfully!
+                    </p>
+                    <p class="mt-2 text-sm">Thank you for reaching out. I appreciate your message!</p>
+                </div>
+
+
+                <form id="contact-form" class="space-y-6 bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-2xl border border-gray-700">
+                    <!-- Name Input -->
+                    <div class="relative">
+                        <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Full Name</label>
+                        <input type="text" id="name" name="name" required
+                               data-testid="name-input"
+                               aria-describedby="name-error"
+                               class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:border-indigo-500 focus:ring-indigo-500 transition duration-150">
+                        <p id="name-error" aria-live="polite" class="text-red-400 text-xs mt-1 h-4"></p>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="relative">
+                        <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Email Address</label>
+                        <input type="email" id="email" name="email" required
+                               data-testid="email-input"
+                               aria-describedby="email-error"
+                               class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:border-indigo-500 focus:ring-indigo-500 transition duration-150">
+                        <p id="email-error" aria-live="polite" class="text-red-400 text-xs mt-1 h-4"></p>
+                    </div>
+
+                    <!-- Subject Input -->
+                    <div class="relative">
+                        <label for="subject" class="block text-sm font-medium text-gray-300 mb-1">Subject</label>
+                        <input type="text" id="subject" name="subject" required
+                               data-testid="subject-input"
+                               aria-describedby="subject-error"
+                               class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:border-indigo-500 focus:ring-indigo-500 transition duration-150">
+                        <p id="subject-error" aria-live="polite" class="text-red-400 text-xs mt-1 h-4"></p>
+                    </div>
+
+                    <!-- Message Textarea -->
+                    <div class="relative">
+                        <label for="message" class="block text-sm font-medium text-gray-300 mb-1">Your Message</label>
+                        <textarea id="message" name="message" rows="5" required
+                                  data-testid="message-input"
+                                  aria-describedby="message-error"
+                                  class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:border-indigo-500 focus:ring-indigo-500 transition duration-150"></textarea>
+                        <p id="message-error" aria-live="polite" class="text-red-400 text-xs mt-1 h-4"></p>
+                    </div>
+
+                    <button type="submit"
+                            data-testid="submit-button"
+                            id="submit-button"
+                            class="w-full flex items-center justify-center px-6 py-3 border border-transparent text-base font-bold rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-900 transition-all duration-200 shadow-xl disabled:opacity-50 disabled:cursor-not-allowed">
+                        <span id="submit-text">Send Message</span>
+                        <div id="loading-spinner" class="hidden h-5 w-5 border-2 border-t-2 border-white border-opacity-70 rounded-full animate-spin ml-3"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- ---------------------------------------------------- -->
+            <!-- PAGE 2: ABOUT ME -->
+            <!-- ---------------------------------------------------- -->
+            <section id="about-page" class="page-content hidden space-y-12" data-testid="about-page-section">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-500 mb-6 border-b border-gray-700 pb-2">
+                    My Journey & Vision
+                </h1>
+
+                <!-- My Story -->
+                <article class="space-y-4" data-testid="story-section">
+                    <h2 class="text-3xl font-bold text-teal-400" id="story-heading">My Story</h2>
+                    <p class="text-gray-300 leading-relaxed" tabindex="0" aria-labelledby="story-heading">
+                        I started my journey with a simple curiosity about how things work—specifically, how pressing a key on a keyboard turns into a visual result. That spark ignited a passion for **systems design and elegant problem-solving**. I moved from hobbyist projects to dedicated study, focusing on creating applications that are not just functional, but genuinely delightful and accessible to everyone.
+                    </p>
+                </article>
+
+                <!-- Goals and Ambitions -->
+                <article class="space-y-4" data-testid="goals-section">
+                    <h2 class="text-3xl font-bold text-teal-400" id="goals-heading">Future Goals & Ambitions</h2>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 leading-relaxed" role="list" aria-labelledby="goals-heading">
+                        <li tabindex="0">To lead a team focused on **sustainable and ethical software development**, prioritizing long-term maintainability over quick fixes.</li>
+                        <li tabindex="0">Mastering advanced cloud architecture (AWS/GCP) to build highly scalable, resilient, and cost-effective distributed systems.</li>
+                        <li tabindex="0">Contributing to open-source projects that promote digital literacy and equitable access to technology.</li>
+                    </ul>
+                </article>
+
+                <!-- Confidence Areas -->
+                <article class="space-y-4" data-testid="confidence-section">
+                    <h2 class="text-3xl font-bold text-teal-400" id="confidence-heading">Confidence Areas</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" aria-labelledby="confidence-heading">
+                        <div class="p-4 bg-gray-800 rounded-lg shadow-xl border border-gray-700" tabindex="0">
+                            <h3 class="font-semibold text-lg text-cyan-300">Front-End Architecture</h3>
+                            <p class="text-sm text-gray-400">Deep expertise in modern frameworks (React/Angular) and performance optimization, ensuring fast load times and smooth user interaction.</p>
+                        </div>
+                        <div class="p-4 bg-gray-800 rounded-lg shadow-xl border border-gray-700" tabindex="0">
+                            <h3 class="font-semibold text-lg text-cyan-300">Accessibility (A11y)</h3>
+                            <p class="text-sm text-gray-400">Designing and implementing code to meet WCAG standards, specifically focusing on keyboard navigation and screen-reader compatibility.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Reflections and Future Dreams -->
+                <article class="space-y-4" data-testid="reflections-dreams-section">
+                    <h2 class="text-3xl font-bold text-teal-400" id="reflections-heading">Reflections & Future Dreams</h2>
+                    <blockquote class="border-l-4 border-cyan-400 pl-4 italic text-gray-400" tabindex="0" aria-labelledby="reflections-heading">
+                        "The biggest reflection is that every bug is simply a learning opportunity in disguise. My future dream is to build a tool that fundamentally simplifies the complexity of connecting non-technical users with powerful, data-driven applications."
+                    </blockquote>
+                    <p class="text-gray-300 leading-relaxed" tabindex="0">
+                        I am constantly reflecting on past projects to identify bottlenecks and areas for process improvement. The ultimate dream is to leave a legacy of well-crafted, open-source utilities that help accelerate other developers' work, fostering a more collaborative global community.
+                    </p>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- View Switching (Routing) Logic ---
+
+        // State to track the active page
+        let activePage = 'contact';
+
+        /**
+         * Switches the active content page based on the ID.
+         * @param {string} pageId - 'contact' or 'about'
+         */
+        function showPage(pageId) {
+            const contactPage = document.getElementById('contact-page');
+            const aboutPage = document.getElementById('about-page');
+            const navButtons = document.querySelectorAll('.page-nav-btn');
+
+            if (pageId === 'contact') {
+                contactPage.classList.remove('hidden');
+                aboutPage.classList.add('hidden');
+            } else if (pageId === 'about') {
+                aboutPage.classList.remove('hidden');
+                contactPage.classList.add('hidden');
+            }
+
+            // Update button styles for visual feedback and accessibility
+            navButtons.forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('text-gray-300');
+            });
+
+            const activeBtn = document.getElementById(`nav-${pageId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-indigo-600', 'text-white');
+                activeBtn.classList.remove('text-gray-300');
+                activePage = pageId;
+            }
+
+            // When switching to the About page, focus the main heading for keyboard accessibility
+            if (pageId === 'about') {
+                document.getElementById('story-heading').focus();
+            }
+        }
+
+        // Initialize view to contact page and set active style
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage(activePage);
+        });
+
+
+        // --- Contact Form Validation Logic ---
+
+        const form = document.getElementById('contact-form');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const subjectInput = document.getElementById('subject');
+        const messageInput = document.getElementById('message');
+        const successMessage = document.getElementById('success-message');
+        const submitButton = document.getElementById('submit-button');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const submitText = document.getElementById('submit-text');
+
+        // Regex for basic email validation
+        const emailRegex = /^\S+@\S+\.\S+$/;
+
+        /**
+         * Clears and optionally sets an error message for a given input.
+         * @param {HTMLElement} input - The input element.
+         * @param {string} message - The error message to display (empty string to clear).
+         */
+        function setError(input, message) {
+            const errorElement = document.getElementById(input.id + '-error');
+            if (errorElement) {
+                errorElement.textContent = message;
+                input.setAttribute('aria-invalid', message ? 'true' : 'false');
+                input.classList.toggle('border-red-500', !!message);
+                input.classList.toggle('border-gray-600', !message);
+            }
+            validateForm(); // Re-validate the entire form on any change
+        }
+
+        /**
+         * Performs validation on a single input field.
+         * @param {HTMLElement} input - The input element to validate.
+         * @returns {boolean} True if valid, false otherwise.
+         */
+        function validateInput(input) {
+            const value = input.value.trim();
+            let errorMessage = '';
+
+            if (value.length === 0) {
+                errorMessage = `${input.previousElementSibling.textContent} is required.`;
+            } else if (input.id === 'name' && value.length < 3) {
+                errorMessage = 'Name must be at least 3 characters long.';
+            } else if (input.id === 'email') {
+                if (!emailRegex.test(value)) {
+                    errorMessage = 'Please enter a valid email address.';
+                }
+            } else if (input.id === 'subject' && value.length < 5) {
+                errorMessage = 'Subject must be at least 5 characters long.';
+            } else if (input.id === 'message' && value.length < 10) {
+                errorMessage = 'Message must be at least 10 characters long.';
+            }
+
+            setError(input, errorMessage);
+            return errorMessage === '';
+        }
+
+        /**
+         * Validates the entire form and updates the submit button state.
+         * @returns {boolean} True if all fields are valid.
+         */
+        function validateForm() {
+            const isNameValid = validateInput(nameInput);
+            const isEmailValid = validateInput(emailInput);
+            const isSubjectValid = validateInput(subjectInput);
+            const isMessageValid = validateInput(messageInput);
+
+            const isFormValid = isNameValid && isEmailValid && isSubjectValid && isMessageValid;
+            submitButton.disabled = !isFormValid;
+            return isFormValid;
+        }
+
+        // --- Real-time Error Handling ---
+
+        // Initial validation to set up button state
+        document.addEventListener('DOMContentLoaded', validateForm);
+
+        // Add real-time validation listeners
+        [nameInput, emailInput, subjectInput, messageInput].forEach(input => {
+            // Validate on blur (when user moves off the field)
+            input.addEventListener('blur', () => {
+                validateInput(input);
+            });
+            // Validate on input (typing) for immediate feedback
+            input.addEventListener('input', () => {
+                validateInput(input);
+            });
+        });
+
+        // --- Form Submission Handler ---
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Final check on submission
+            if (!validateForm()) {
+                console.error("Form validation failed on submission.");
+                // Find the first invalid element and focus it for accessibility
+                const firstInvalid = [nameInput, emailInput, subjectInput, messageInput].find(input => !validateInput(input));
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                }
+                return;
+            }
+
+            // Simulation of form submission
+            submitButton.disabled = true;
+            submitText.classList.add('hidden');
+            loadingSpinner.classList.remove('hidden');
+
+            // Simulate network delay (e.g., 2 seconds)
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            // Reset loading state
+            loadingSpinner.classList.add('hidden');
+            submitText.classList.remove('hidden');
+
+            // 1. Show Success Message
+            successMessage.classList.remove('hidden');
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            // 2. Reset the Form and hide success message after 5 seconds
+            form.reset();
+            // Clear all error messages and reset styles after reset()
+            [nameInput, emailInput, subjectInput, messageInput].forEach(input => {
+                setError(input, '');
+            });
+
+            // Set button state back to disabled after reset
+            validateForm();
+
+            setTimeout(() => {
+                successMessage.classList.add('hidden');
+            }, 5000);
+        });
+
+    </script>
+</body>
+</html>
+
